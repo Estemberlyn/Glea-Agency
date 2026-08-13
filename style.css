@@ -1198,7 +1198,12 @@ img {
 
 .project-one {
     background-color: var(--pink);
+}
+
+.project-live {
     background-image: none;
+
+    flex-wrap: wrap;
 
     align-items: center;
     justify-content: space-between;
@@ -1206,12 +1211,12 @@ img {
     gap: 30px;
 }
 
-.project-one .project-content {
+.project-live .project-content {
     flex: 1;
     min-width: 200px;
 }
 
-.project-one .project-title-link {
+.project-live .project-title-link {
     display: block;
 
     border-bottom: 0;
@@ -1220,15 +1225,15 @@ img {
     text-decoration: none;
 }
 
-.project-one .project-title-link h3 {
+.project-live .project-title-link h3 {
     transition: opacity .3s ease;
 }
 
-.project-one .project-title-link:hover h3 {
+.project-live .project-title-link:hover h3 {
     opacity: .65;
 }
 
-.project-one .project-pill-cta {
+.project-live .project-pill-cta {
     display: inline-flex;
     align-items: center;
     gap: 8px;
@@ -1251,7 +1256,7 @@ img {
     transition: .3s;
 }
 
-.project-one .project-pill-cta:hover {
+.project-live .project-pill-cta:hover {
     background: var(--black);
 
     transform: translateY(-2px);
@@ -1320,24 +1325,6 @@ img {
     min-height: 300px;
 
     background-color: var(--green);
-}
-
-.project-icon {
-    position: absolute;
-    top: 28px;
-    right: 28px;
-    z-index: 1;
-
-    width: 100px;
-    height: 100px;
-
-    color: var(--brown);
-    opacity: .16;
-}
-
-.project-two .project-icon {
-    color: var(--white);
-    opacity: .22;
 }
 
 .project-content {
@@ -1956,7 +1943,7 @@ body.preview-modal-open {
         min-height: 350px;
     }
 
-    .project-one {
+    .project-live {
         flex-direction: column;
         align-items: stretch;
     }
