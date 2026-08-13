@@ -101,6 +101,57 @@ window.addEventListener("scroll", () => {
 
 
 /* =========================================
+   MENÚ MÓVIL
+========================================= */
+
+const menuToggle = document.querySelector(".menu-toggle");
+const navigation = document.querySelector(".navigation");
+
+
+function closeMobileMenu() {
+
+    if (!menuToggle || !navigation) return;
+
+    navigation.classList.remove("is-open");
+    menuToggle.classList.remove("is-active");
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.setAttribute("aria-label", "Abrir menú");
+
+}
+
+
+if (menuToggle && navigation) {
+
+    menuToggle.addEventListener("click", () => {
+
+        const isOpen = navigation.classList.toggle("is-open");
+
+        menuToggle.classList.toggle("is-active", isOpen);
+        menuToggle.setAttribute("aria-expanded", String(isOpen));
+        menuToggle.setAttribute("aria-label", isOpen ? "Cerrar menú" : "Abrir menú");
+
+    });
+
+    navigation.querySelectorAll("a").forEach((link) => {
+
+        link.addEventListener("click", closeMobileMenu);
+
+    });
+
+    document.addEventListener("click", (event) => {
+
+        if (!navigation.classList.contains("is-open")) return;
+
+        if (navigation.contains(event.target) || menuToggle.contains(event.target)) return;
+
+        closeMobileMenu();
+
+    });
+
+}
+
+
+/* =========================================
    SCROLL SUAVE
 ========================================= */
 
