@@ -1,0 +1,327 @@
+/* =========================================
+   GLEA.AGENCY
+   JavaScript
+========================================= */
+
+
+/* =========================================
+   ANIMACIONES AL HACER SCROLL
+========================================= */
+
+const animatedElements = document.querySelectorAll(
+    ".plan-card, .project, .process-grid article, .hero-content, .hero-visual"
+);
+
+const observer = new IntersectionObserver(
+    (entries) => {
+
+        entries.forEach((entry) => {
+
+            if (entry.isIntersecting) {
+
+                entry.target.classList.add("show");
+
+                observer.unobserve(entry.target);
+
+            }
+
+        });
+
+    },
+    {
+        threshold: 0.15
+    }
+);
+
+
+animatedElements.forEach((element) => {
+
+    element.classList.add("animate");
+
+    observer.observe(element);
+
+});
+
+
+/* =========================================
+   ETIQUETAS FLOTANTES AL HACER SCROLL
+========================================= */
+
+const floatTags = document.querySelectorAll(".float-tag");
+
+const floatTagObserver = new IntersectionObserver(
+    (entries) => {
+
+        entries.forEach((entry) => {
+
+            if (entry.isIntersecting) {
+
+                entry.target.classList.add("visible");
+
+                floatTagObserver.unobserve(entry.target);
+
+            }
+
+        });
+
+    },
+    {
+        threshold: 0.2
+    }
+);
+
+
+floatTags.forEach((tag) => {
+
+    floatTagObserver.observe(tag);
+
+});
+
+
+/* =========================================
+   EFECTO SUAVE EN EL HEADER
+========================================= */
+
+const header = document.querySelector(".header");
+
+
+window.addEventListener("scroll", () => {
+
+    if (window.scrollY > 40) {
+
+        header.classList.add("header-scrolled");
+
+    } else {
+
+        header.classList.remove("header-scrolled");
+
+    }
+
+});
+
+
+/* =========================================
+   SCROLL SUAVE
+========================================= */
+
+document.querySelectorAll('a[href^="#"]').forEach((link) => {
+
+    link.addEventListener("click", function (event) {
+
+        const targetId = this.getAttribute("href");
+
+        if (targetId === "#") return;
+
+        const target = document.querySelector(targetId);
+
+        if (target) {
+
+            event.preventDefault();
+
+            target.scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+
+        }
+
+    });
+
+});
+
+
+/* =========================================
+   EFECTO PARALLAX DEL HERO
+========================================= */
+
+const heroVisual = document.querySelector(".hero-visual");
+
+const depthElements = document.querySelectorAll("[data-depth]");
+
+
+window.addEventListener("mousemove", (event) => {
+
+    if (!heroVisual) return;
+
+    const x = (window.innerWidth / 2 - event.clientX) / 80;
+
+    const y = (window.innerHeight / 2 - event.clientY) / 80;
+
+    heroVisual.style.transform =
+        `translate(${x}px, ${y}px)`;
+
+    depthElements.forEach((element) => {
+
+        const depth = parseFloat(element.dataset.depth) || 0;
+
+        element.style.setProperty("--dx", `${x * depth}px`);
+        element.style.setProperty("--dy", `${y * depth}px`);
+
+    });
+
+});
+
+
+/* =========================================
+   CURSOR QUE SIGUE EL MOUSE EN EL HERO
+========================================= */
+
+const heroStage = document.querySelector(".hero-stage");
+const followDot = document.querySelector(".hero-follow-dot");
+
+
+if (heroStage && followDot) {
+
+    heroStage.addEventListener("mousemove", (event) => {
+
+        const rect = heroStage.getBoundingClientRect();
+
+        followDot.style.left = `${event.clientX - rect.left}px`;
+        followDot.style.top = `${event.clientY - rect.top}px`;
+
+    });
+
+}
+
+
+/* =========================================
+   AÑO AUTOMÁTICO DEL FOOTER
+========================================= */
+
+const footerYear = document.querySelector(".footer-bottom span");
+
+if (footerYear) {
+
+    footerYear.textContent =
+        `© ${new Date().getFullYear()} Glea.Agency`;
+
+}
+
+
+/* =========================================
+   MODAL DE VISTA PREVIA EN VIVO
+========================================= */
+
+const previewModal = document.getElementById("previewModal");
+const previewIframe = previewModal ? previewModal.querySelector(".preview-iframe") : null;
+const previewTriggers = document.querySelectorAll(".js-preview-trigger");
+
+
+function openPreviewModal(url) {
+
+    if (!previewModal || !previewIframe) return;
+
+    previewIframe.src = url;
+
+    previewModal.classList.add("is-open");
+    previewModal.setAttribute("aria-hidden", "false");
+
+    document.body.classList.add("preview-modal-open");
+
+}
+
+
+function closePreviewModal() {
+
+    if (!previewModal || !previewIframe) return;
+
+    previewModal.classList.remove("is-open");
+    previewModal.setAttribute("aria-hidden", "true");
+
+    document.body.classList.remove("preview-modal-open");
+
+    previewIframe.src = "";
+
+}
+
+
+previewTriggers.forEach((trigger) => {
+
+    trigger.addEventListener("click", (event) => {
+
+        event.preventDefault();
+
+        openPreviewModal(trigger.dataset.previewUrl);
+
+    });
+
+});
+
+
+if (previewModal) {
+
+    previewModal.querySelectorAll("[data-preview-close]").forEach((closeEl) => {
+
+        closeEl.addEventListener("click", closePreviewModal);
+
+    });
+
+    document.addEventListener("keydown", (event) => {
+
+        if (event.key === "Escape" && previewModal.classList.contains("is-open")) {
+
+            closePreviewModal();
+
+        }
+
+    });
+
+}
+
+
+/* =========================================
+   BOTONES DE PORTFOLIO
+========================================= */
+
+const projectLinks = document.querySelectorAll(".project a:not(.js-preview-trigger)");
+
+
+projectLinks.forEach((link) => {
+
+    link.addEventListener("click", (event) => {
+
+        const href = link.getAttribute("href");
+
+        if (href === "#") {
+
+            event.preventDefault();
+
+            alert(
+                "Este proyecto estará disponible próximamente."
+            );
+
+        }
+
+    });
+
+});
+
+
+/* =========================================
+   EFECTO HOVER EN TARJETAS
+========================================= */
+
+const cards = document.querySelectorAll(
+    ".service-card, .plan"
+);
+
+
+cards.forEach((card) => {
+
+    card.addEventListener("mouseenter", () => {
+
+        card.style.transition =
+            "transform .35s ease, box-shadow .35s ease";
+
+    });
+
+});
+
+
+/* =========================================
+   MENSAJE DE CONSOLA
+========================================= */
+
+console.log(
+    "Glea.Agency — Página cargada correctamente ✦"
+);
