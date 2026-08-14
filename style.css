@@ -1778,9 +1778,9 @@ body.preview-modal-open {
 
     display: grid;
 
-    grid-template-columns: 2fr 1fr;
+    grid-template-columns: 1.4fr 1fr 1fr;
 
-    gap: 70px;
+    gap: 50px;
 }
 
 .footer .logo {
@@ -1831,6 +1831,43 @@ body.preview-modal-open {
 .footer-socials svg {
     width: 17px;
     height: 17px;
+}
+
+.footer-label {
+    font-size: 11px;
+    font-weight: 700;
+
+    letter-spacing: 2px;
+    text-transform: uppercase;
+
+    color: var(--gray);
+
+    margin-bottom: 4px;
+}
+
+.footer-label-spaced {
+    margin-top: 22px;
+}
+
+.footer-contact {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 6px;
+
+    font-size: 13px;
+
+    color: var(--cream);
+}
+
+.footer-contact a:hover {
+    color: var(--orange);
+}
+
+.footer-location {
+    color: var(--pink);
+    font-weight: 700;
 }
 
 .footer-links {
