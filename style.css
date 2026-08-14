@@ -325,6 +325,7 @@ img {
     display: flex;
 
     align-items: center;
+    flex-wrap: wrap;
 
     gap: 24px;
 
@@ -972,6 +973,54 @@ img {
     rotate: 4deg;
 
     background: var(--cream);
+}
+
+
+/* =========================================
+   SOBRE MÍ
+========================================= */
+
+.about {
+    position: relative;
+
+    background: var(--white);
+
+    text-align: center;
+}
+
+.about .eyebrow {
+    text-align: center;
+}
+
+.about-content {
+    max-width: 620px;
+
+    margin: 0 auto;
+}
+
+.about-content p {
+    color: var(--gray);
+
+    font-size: 17px;
+    line-height: 1.8;
+
+    margin-bottom: 20px;
+}
+
+.about-content p:last-child {
+    margin-bottom: 0;
+}
+
+.about-highlight {
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 600;
+
+    font-size: clamp(22px, 2.6vw, 32px);
+
+    color: var(--orange);
+
+    margin: 45px 0 40px;
 }
 
 
@@ -1954,6 +2003,129 @@ body.preview-modal-open {
 
 
 /* =========================================
+   TECNOLOGÍAS
+========================================= */
+
+.tech {
+    position: relative;
+
+    background: var(--white);
+}
+
+.tech-grid {
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+
+    border-top: 2px solid var(--brown);
+
+    text-align: left;
+}
+
+.tech-grid article {
+    padding: 35px 25px;
+
+    border-right: 1px solid var(--line);
+}
+
+.tech-grid article:last-child {
+    border-right: 0;
+}
+
+.tech-grid h3 {
+    font-family: var(--serif);
+
+    font-size: 22px;
+
+    color: var(--brown);
+
+    margin-bottom: 12px;
+}
+
+.tech-grid p {
+    color: var(--gray);
+
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+
+/* =========================================
+   FAQ
+========================================= */
+
+.faq {
+    position: relative;
+
+    background: var(--cream);
+}
+
+.faq-list {
+    max-width: 780px;
+
+    margin: 0 auto;
+}
+
+.faq-item {
+    border-bottom: 1px solid var(--line);
+
+    padding: 26px 0;
+}
+
+.faq-item:first-child {
+    border-top: 1px solid var(--line);
+}
+
+.faq-item summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+
+    cursor: pointer;
+
+    font-family: var(--serif);
+    font-size: 19px;
+
+    color: var(--brown);
+
+    list-style: none;
+}
+
+.faq-item summary::-webkit-details-marker {
+    display: none;
+}
+
+.faq-item summary::after {
+    content: "+";
+    flex-shrink: 0;
+
+    font-family: var(--sans);
+    font-size: 22px;
+    font-weight: 400;
+
+    color: var(--orange);
+
+    transition: transform .3s ease;
+}
+
+.faq-item[open] summary::after {
+    transform: rotate(45deg);
+}
+
+.faq-item p {
+    color: var(--gray);
+
+    font-size: 14px;
+    line-height: 1.7;
+
+    max-width: 640px;
+
+    margin-top: 16px;
+}
+
+
+/* =========================================
    CTA
 ========================================= */
 
@@ -2286,6 +2458,10 @@ body.preview-modal-open {
     .why-grid {
         grid-template-columns: repeat(2, 1fr);
     }
+
+    .tech-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
 }
 
 
@@ -2414,6 +2590,20 @@ body.preview-modal-open {
     }
 
     .why-grid article:last-child {
+        border-bottom: 0;
+    }
+
+    .tech-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .tech-grid article {
+        border-right: 0;
+
+        border-bottom: 1px solid var(--line);
+    }
+
+    .tech-grid article:last-child {
         border-bottom: 0;
     }
 
