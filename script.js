@@ -9,7 +9,7 @@
 ========================================= */
 
 const animatedElements = document.querySelectorAll(
-    ".plan-card, .project, .featured-project, .process-grid article, .hero-content, .hero-visual"
+    ".plan-card, .project, .featured-project, .process-grid article, .why-grid article, .hero-content, .hero-visual"
 );
 
 const observer = new IntersectionObserver(
