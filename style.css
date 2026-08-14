@@ -271,6 +271,9 @@ img {
 
     max-width: 660px;
 
+    overflow-wrap: break-word;
+    word-break: break-word;
+
     animation: hero-fade-up .7s ease-out .12s both;
 }
 
@@ -303,6 +306,9 @@ img {
     line-height: 1.7;
 
     margin-top: 24px;
+
+    overflow-wrap: break-word;
+    word-break: break-word;
 
     animation: hero-fade-up .7s ease-out .24s both;
 }
@@ -393,6 +399,11 @@ img {
 /* =========================================
    HERO VISUAL
 ========================================= */
+
+.hero-content,
+.hero-visual {
+    min-width: 0;
+}
 
 .hero-visual {
     position: relative;
@@ -2032,7 +2043,7 @@ body.preview-modal-open {
     }
 
     .hero h1 {
-        font-size: 54px;
+        font-size: 42px;
     }
 
     .hero-description {
