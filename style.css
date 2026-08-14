@@ -194,15 +194,9 @@ img {
 ========================================= */
 
 .hero {
-    min-height: calc(100vh - 82px);
-
-    padding: 8vw 7vw;
+    padding: 10vw 7vw 6vw;
 
     display: grid;
-
-    grid-template-columns: 1fr 1.05fr;
-
-    gap: 6vw;
 
     align-items: center;
 
@@ -983,19 +977,25 @@ img {
 .about {
     position: relative;
 
-    background: var(--white);
+    display: grid;
 
-    text-align: center;
+    grid-template-columns: 1fr 1.05fr;
+
+    gap: 6vw;
+
+    align-items: center;
+
+    padding: 8vw 7vw;
+
+    background: var(--white);
 }
 
-.about .eyebrow {
-    text-align: center;
+.about-text {
+    text-align: left;
 }
 
 .about-content {
-    max-width: 620px;
-
-    margin: 0 auto;
+    max-width: 480px;
 }
 
 .about-content p {
@@ -1020,7 +1020,7 @@ img {
 
     color: var(--orange);
 
-    margin: 45px 0 40px;
+    margin: 35px 0 35px;
 }
 
 
@@ -2447,8 +2447,16 @@ body.preview-modal-open {
         padding-top: 70px;
     }
 
+    .about {
+        grid-template-columns: 1fr;
+
+        padding-top: 70px;
+    }
+
     .hero-visual {
         max-width: 700px;
+
+        margin: 0 auto;
     }
 
     .process-grid {
@@ -2498,6 +2506,10 @@ body.preview-modal-open {
     }
 
     .hero {
+        padding: 70px 5vw;
+    }
+
+    .about {
         padding: 70px 5vw;
     }
 
