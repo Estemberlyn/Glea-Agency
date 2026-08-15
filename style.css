@@ -1628,6 +1628,8 @@ body.preview-modal-open {
     background: var(--cream);
 
     text-align: center;
+
+    padding-bottom: 3rem;
 }
 
 .process > .eyebrow {
@@ -1903,6 +1905,8 @@ body.preview-modal-open {
     position: relative;
 
     background: var(--cream);
+
+    padding-top: 3rem;
 }
 
 .faq-list {
