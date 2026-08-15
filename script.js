@@ -9,7 +9,7 @@
 ========================================= */
 
 const animatedElements = document.querySelectorAll(
-    ".plan-card, .project, .featured-project, .process-grid article, .why-grid article, .tech-grid article, .faq-item, .hero-content, .hero-visual"
+    ".plan-card, .process-grid article, .why-grid article, .faq-item, .hero-content, .hero-visual"
 );
 
 const observer = new IntersectionObserver(
@@ -39,41 +39,6 @@ animatedElements.forEach((element) => {
     element.classList.add("animate");
 
     observer.observe(element);
-
-});
-
-
-/* =========================================
-   ETIQUETAS FLOTANTES AL HACER SCROLL
-========================================= */
-
-const floatTags = document.querySelectorAll(".float-tag");
-
-const floatTagObserver = new IntersectionObserver(
-    (entries) => {
-
-        entries.forEach((entry) => {
-
-            if (entry.isIntersecting) {
-
-                entry.target.classList.add("visible");
-
-                floatTagObserver.unobserve(entry.target);
-
-            }
-
-        });
-
-    },
-    {
-        threshold: 0.2
-    }
-);
-
-
-floatTags.forEach((tag) => {
-
-    floatTagObserver.observe(tag);
 
 });
 
@@ -324,7 +289,7 @@ if (previewModal) {
    BOTONES DE PORTFOLIO
 ========================================= */
 
-const projectLinks = document.querySelectorAll(".project a:not(.js-preview-trigger)");
+const projectLinks = document.querySelectorAll(".portfolio-card a:not(.js-preview-trigger)");
 
 
 projectLinks.forEach((link) => {
@@ -367,6 +332,98 @@ cards.forEach((card) => {
     });
 
 });
+
+
+/* =========================================
+   CARRUSEL "CREAR CON PROPÓSITO"
+========================================= */
+
+const purposeCarousel = document.querySelector(".purpose-carousel");
+const purposeQuotes = document.querySelectorAll(".purpose-quote");
+const purposeDots = document.querySelectorAll(".purpose-dot");
+
+let purposeIndex = 0;
+let purposeTimer = null;
+
+
+function showPurposeQuote(index) {
+
+    purposeQuotes.forEach((quote, i) => {
+        quote.classList.toggle("is-active", i === index);
+    });
+
+    purposeDots.forEach((dot, i) => {
+        dot.classList.toggle("is-active", i === index);
+    });
+
+    purposeIndex = index;
+
+}
+
+
+function nextPurposeQuote() {
+
+    showPurposeQuote((purposeIndex + 1) % purposeQuotes.length);
+
+}
+
+
+function prevPurposeQuote() {
+
+    showPurposeQuote((purposeIndex - 1 + purposeQuotes.length) % purposeQuotes.length);
+
+}
+
+
+function startPurposeTimer() {
+
+    purposeTimer = setInterval(nextPurposeQuote, 10000);
+
+}
+
+
+function resetPurposeTimer() {
+
+    clearInterval(purposeTimer);
+
+    startPurposeTimer();
+
+}
+
+
+if (purposeCarousel && purposeQuotes.length) {
+
+    startPurposeTimer();
+
+    document.querySelector(".purpose-next")?.addEventListener("click", () => {
+
+        nextPurposeQuote();
+        resetPurposeTimer();
+
+    });
+
+    document.querySelector(".purpose-prev")?.addEventListener("click", () => {
+
+        prevPurposeQuote();
+        resetPurposeTimer();
+
+    });
+
+    purposeDots.forEach((dot, i) => {
+
+        dot.addEventListener("click", () => {
+
+            showPurposeQuote(i);
+            resetPurposeTimer();
+
+        });
+
+    });
+
+    purposeCarousel.addEventListener("mouseenter", () => clearInterval(purposeTimer));
+    purposeCarousel.addEventListener("mouseleave", startPurposeTimer);
+
+}
 
 
 /* =========================================
