@@ -377,7 +377,7 @@ function prevPurposeQuote() {
 
 function startPurposeTimer() {
 
-    purposeTimer = setInterval(nextPurposeQuote, 10000);
+    purposeTimer = setInterval(nextPurposeQuote, 5000);
 
 }
 
