@@ -2509,6 +2509,14 @@ body.preview-modal-open {
         padding: 75px 5vw;
     }
 
+    .portfolio {
+        padding-bottom: 2rem;
+    }
+
+    .services {
+        padding-top: 2rem;
+    }
+
     .portfolio-grid {
         grid-template-columns: 1fr;
     }
